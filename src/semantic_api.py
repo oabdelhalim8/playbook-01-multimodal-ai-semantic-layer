@@ -183,11 +183,26 @@ class SemanticFusionEngine:
             evidence.append(vitals_evidence)
         
         # Calculate overall confidence
+        #if evidence:
+            #overall_confidence = sum(e['confidence'] for e in evidence) / len(evidence)
+        #else:
+            #overall_confidence = 0.5
+        weights = {
+            'image': 0.5,
+            'note': 0.3,
+            'vitals': 0.2
+        }
+
         if evidence:
-            overall_confidence = sum(e['confidence'] for e in evidence) / len(evidence)
+            overall_confidence = (
+                sum(e['confidence'] * weights[e['modality']]
+                    for e in evidence)
+                / sum(weights[e['modality']] for e in evidence)
+            )
         else:
             overall_confidence = 0.5
-        
+
+
         # Create lineage
         lineage = {
             'data_sources': [e['source'] for e in evidence],
