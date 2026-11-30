@@ -34,6 +34,8 @@ class RecordContract:
             raise ValueError("modality must be 'image', 'note', or 'vitals'")
         if not (0.0 <= self.quality <= 1.0):
             raise ValueError("quality must be between 0.0 and 1.0")
+        if not isinstance(self.timestamp, datetime):
+            raise ValueError("A valid timestamp is required")
 
 @dataclass
 class ImageRecord(RecordContract):
