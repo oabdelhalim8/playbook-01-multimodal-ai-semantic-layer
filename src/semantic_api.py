@@ -147,7 +147,9 @@ class SemanticFusionEngine:
         evidence = []
         
         # Image evidence
-        if label_vector:
+        #if label_vector:
+        #if label_vector and encounter_data['image_quality'] >= 0.96:
+        if label_vector and encounter_data['image_quality'] >= 0.90:
             image_evidence = {
                 'modality': 'image',
                 'source': encounter_data['image_path'],
