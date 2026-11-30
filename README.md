@@ -1,3 +1,11 @@
+## Engineering Portfolio
+
+This extension documents additional engineering contributions,
+experimental implementations, performance observations,
+and architectural investigations.
+
+[View Engineering Portfolio and Technical Contributions](PORTFOLIO_LOG.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/header-dark.png">
   <img src="docs/img/header-light.png" alt="Playbook 01 of 12, Chapter 1 of Data Engineering for Multimodal AI. Build: a semantic layer for clinical data. Data: X-rays, notes and vitals." width="100%">
